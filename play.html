@@ -10,11 +10,11 @@ h1{margin:10px 0 2px;font-size:26px;letter-spacing:2px}.sub{font-size:12px;opaci
 .t{width:min(14vw,58px);height:min(14vw,58px);border:2px solid var(--tile);display:flex;align-items:center;justify-content:center;font:700 28px sans-serif;text-transform:uppercase}
 .t.f{border-color:#888}.t.sel{border-color:var(--o);box-shadow:0 0 0 2px var(--o)}.t{cursor:pointer;touch-action:manipulation}.t.g,.t.o,.t.b{color:#fff;border-color:transparent}
 .g{background:var(--g)}.o{background:var(--o)}.b{background:var(--b)}
-.shake{animation:sh .5s}@keyframes sh{0%,100%{transform:translateX(0)}11.11%,33.33%,55.56%,77.78%{transform:translateX(-7px)}22.22%,44.44%,66.67%,88.89%{transform:translateX(7px)}}.flip{animation:fl .5s ease-in-out}.k.ent{font-size:30px;line-height:1}@keyframes fl{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.shake{animation:sh .5s}@keyframes sh{0%,100%{transform:translateX(0)}11.11%,33.33%,55.56%,77.78%{transform:translateX(-7px)}22.22%,44.44%,66.67%,88.89%{transform:translateX(7px)}}.flip{animation:fl .5s ease-in-out}@keyframes fl{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 #kb{width:100%;max-width:500px;margin-top:auto;padding-bottom:8px}
 .kr{display:flex;gap:5px;justify-content:center;margin:5px 0}
 .k{flex:1;height:52px;border:0;border-radius:4px;background:var(--key);color:var(--fg);font:700 22px sans-serif;text-transform:uppercase;padding:0}
-.k.g,.k.o,.k.b{color:#fff}.k.g{background:var(--g)}.k.o{background:var(--o)}.k.b{background:var(--b)}.k.wide{flex:1.6}
+.k.g,.k.o,.k.b{color:#fff}.k.g{background:var(--g)}.k.o{background:var(--o)}.k.b{background:var(--b)}.k.wide{flex:1.4}.k.ent{flex:2}.k{display:flex;align-items:center;justify-content:center}.k.ent svg{display:block}
 nav{width:100%;max-width:500px;display:flex;justify-content:space-between;align-items:center;font:600 13px sans-serif;padding-top:8px}nav a{color:inherit;text-decoration:none;opacity:.75}nav a:hover{opacity:1}nav span{display:flex;gap:14px}
 #end a{display:inline-block;margin-left:8px;font:700 16px sans-serif;padding:10px 18px;border-radius:6px;border:2px solid var(--g);color:var(--g);text-decoration:none}
 #end{display:none;text-align:center;margin:6px}
@@ -31,6 +31,10 @@ nav{width:100%;max-width:500px;display:flex;justify-content:space-between;align-
 #wp .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .lk a.pri{background:var(--g);color:#fff}#wp .lk a{font:700 14px sans-serif;padding:9px 14px;border-radius:6px;border:2px solid var(--g);color:var(--g);text-decoration:none}
 #wp .vs sup{font:700 11px sans-serif;opacity:.6;margin-right:3px}#wp .hn{font:13px sans-serif;opacity:.75;margin:0 0 4px}
 #wp .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}#wp .hrow .hn{margin:0;flex:1}#wp .hnav{display:flex;gap:6px}#wp .hnav button{width:34px;height:34px;padding:0;border-radius:6px;border:2px solid var(--o);background:transparent;color:var(--o);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#subbar{display:flex;gap:14px;align-items:center;justify-content:center;font:600 13px sans-serif;margin-bottom:2px}#subbar button{background:none;border:0;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline;padding:2px}
+#pastnote{font:12px sans-serif;opacity:.7;margin-bottom:2px;text-align:center}
+#wp .prow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 8px;border:0;border-bottom:1px solid var(--tile);background:transparent;color:var(--fg);font:15px sans-serif;cursor:pointer;text-align:left}
+#wp .prow .ok{color:var(--g);font-weight:700}#wp .prow .no{opacity:.75;font-weight:700}#wp .prow .ip{color:var(--o);font-weight:700}#wp .prow .np{opacity:.55}
 #wp .fn{font:12px sans-serif;opacity:.65;margin:10px 0 0}
 #end button{font:700 16px sans-serif;padding:10px 18px;border:0;border-radius:6px;background:var(--g);color:#fff}
 </style><link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +44,7 @@ nav{width:100%;max-width:500px;display:flex;justify-content:space-between;align-
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KJV Wordle">
-</head><body><nav><a href="index.html">← KJV Wordle</a><span><a href="how-to-play.html">How to play</a><a href="dashboard.html">Stats</a></span></nav><h1>KJV WORDLE</h1><div class="sub" id="sub"></div><div id="msg"></div><div id="board"></div>
+</head><body><nav><a href="index.html">← KJV Wordle</a><span><a href="how-to-play.html">How to play</a><a href="dashboard.html">Stats</a></span></nav><h1>KJV WORDLE</h1><div class="sub" id="sub"></div><div id="subbar"><button id="pastbtn">Past puzzles</button><button id="todaybtn" style="display:none">Back to today</button></div><div id="pastnote"></div><div id="msg"></div><div id="board"></div>
 <div id="hintbar" style="display:none"><button id="hint">💡 Hint</button></div>
 <div id="end"><div id="res" style="margin-bottom:8px"></div><div class="btns"><button id="share">Share</button><button id="info" class="alt">About this word</button><a href="dashboard.html">See stats</a></div><div id="cd" style="font:12px sans-serif;margin-top:6px;opacity:.7"></div></div>
 <div id="kb"></div><div id="wi"><div id="wp" role="dialog" aria-modal="true" aria-label="About this word"></div></div><script>
@@ -49,22 +53,33 @@ const EPOCH=Date.UTC(2026,10,1);
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const order=ANS.slice();{const r=rng(20261101);for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
 const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
-const num=Math.max(0,Math.round((today-EPOCH)/864e5)),ANSWER=order[num%order.length];
-document.getElementById("sub").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" (Puzzle #"+(num+1)+")";
-const KEY="kjvw"+num;let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-st=st||{g:[],done:false,won:false};let cur=["","","","",""],sel=0;
+const TODAY=Math.max(0,Math.round((today-EPOCH)/864e5));
+let num=TODAY,ANSWER=order[num%order.length],KEY="kjvw"+num,st={g:[],done:false,won:false},cur=["","","","",""],sel=0,PAST=false,RO=false;
+function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function dayLabel(n,long){return new Date(EPOCH+n*864e5).toLocaleDateString(undefined,long?{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"}:{timeZone:"UTC",month:"short",day:"numeric"})}
+function startDay(n){num=n;ANSWER=order[num%order.length];PAST=n<TODAY;RO=false;var s;
+if(!PAST){KEY="kjvw"+n;s=rd(KEY)}
+else{var w=rd("kjvw"+n),p=rd("kjvp"+n);if(w&&w.done){KEY="kjvw"+n;s=w;RO=true}else{KEY="kjvp"+n;s=p||w}}
+st=s&&s.g?s:{g:[],done:false,won:false};cur=["","","","",""];sel=0;anim=-1;
+document.getElementById("sub").textContent=dayLabel(n,true)+" (Puzzle #"+(n+1)+")";
+document.getElementById("todaybtn").style.display=PAST?"inline":"none";
+document.getElementById("pastnote").textContent=PAST?"Past puzzle \u00b7 doesn\u2019t count toward your stats or streaks":"";
+document.getElementById("cd").style.display=PAST?"none":"block";
+document.getElementById("end").style.display="none";document.getElementById("msg").textContent="";
+if(window.closePanel)closePanel();paint()}
 function score(g,a){const r=Array(5).fill("b"),u={};for(let i=0;i<5;i++){if(g[i]==a[i])r[i]="g";else u[a[i]]=(u[a[i]]||0)+1}
 for(let i=0;i<5;i++)if(r[i]=="b"&&u[g[i]]>0){r[i]="o";u[g[i]]--}return r}
 const board=document.getElementById("board"),rows=[];
 for(let i=0;i<6;i++){const r=document.createElement("div");r.className="row";const ts=[];for(let j=0;j<5;j++){const t=document.createElement("div");t.className="t";t.onclick=()=>{if(st.done||anim>=0||i!=st.g.length)return;sel=j;paint()};r.appendChild(t);ts.push(t)}board.appendChild(r);rows.push({r,ts})}
+const ENT='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
 const kb=document.getElementById("kb"),keys={};
-["qwertyuiop","asdfghjkl","+zxcvbnm-"].forEach(l=>{const d=document.createElement("div");d.className="kr";for(const c of l){const b=document.createElement("button");b.className="k";b.textContent=c=="+"?"↵":c=="-"?"⌫":c;if(c=="+"||c=="-")b.classList.add("wide");if(c=="+")b.classList.add("ent");b.onclick=()=>press(c=="+"?"Enter":c=="-"?"Backspace":c);d.appendChild(b);keys[c]=b}kb.appendChild(d)});
+["qwertyuiop","asdfghjkl","+zxcvbnm-"].forEach(l=>{const d=document.createElement("div");d.className="kr";for(const c of l){const b=document.createElement("button");b.className="k";if(c=="+"){b.innerHTML=ENT;b.setAttribute("aria-label","Enter")}else b.textContent=c=="-"?"⌫":c;if(c=="+"||c=="-")b.classList.add("wide");if(c=="+")b.classList.add("ent");b.onclick=()=>press(c=="+"?"Enter":c=="-"?"Backspace":c);d.appendChild(b);keys[c]=b}kb.appendChild(d)});
 const rank={b:1,o:2,g:3};
 let anim=-1;function paint(){rows.forEach((x,i)=>{const g=st.g[i];x.ts.forEach((t,j)=>{t.className="t";t.textContent="";if(g){t.textContent=g[j];if(i!=anim)t.classList.add(score(g,ANSWER)[j])}else if(i==st.g.length&&!st.done){if(cur[j]){t.textContent=cur[j];t.classList.add("f")}if(j==sel&&anim<0)t.classList.add("sel")}})});
 const best={};st.g.forEach((g,gi)=>gi!=anim&&score(g,ANSWER).forEach((s,j)=>{if(!best[g[j]]||rank[s]>rank[best[g[j]]])best[g[j]]=s}));
 for(const c in keys){if(c.length==1&&/[a-z]/.test(c)){keys[c].className="k"+(best[c]?" "+best[c]:"")}}
 if(st.done&&anim<0){document.getElementById("end").style.display="block";document.getElementById("res").textContent=st.won?"Great job! 🙌 Solved in "+st.g.length+"/6":"The word was "+ANSWER.toUpperCase()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function save(){if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function pid(){let id;try{id=localStorage.getItem("kjvw-player");if(!id){id=crypto.randomUUID();localStorage.setItem("kjvw-player",id)}}catch(e){id=crypto.randomUUID()}return id}
 async function submit(){return;if(!st.done||st.sent)return;try{const r=await fetch("/api/results",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({puzzle:num,playerId:pid(),won:st.won,guesses:st.g.length})});if(r.ok||r.status==400){st.sent=true;save()}}catch(e){}}
 function msg(m,ms){const e=document.getElementById("msg");e.textContent=m;setTimeout(()=>e.textContent="",ms||1500)}
@@ -79,11 +94,11 @@ function reveal(){const i=st.g.length-1,g=st.g[i],sc=score(g,ANSWER);anim=i;pain
 function shake(){const r=rows[st.g.length].r;r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake")}
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;press(e.key.length==1?e.key.toLowerCase():e.key)});
 document.getElementById("share").onclick=async()=>{const em={g:"🟩",o:"🟧",b:"⬛"};const U=location.origin+location.pathname;
-const txt="KJV Wordle #"+(num+1)+" "+(st.won?st.g.length:"X")+"/6\n\n"+st.g.map(g=>score(g,ANSWER).map(s=>em[s]).join("")).join("\n");
+const txt="KJV Wordle #"+(num+1)+" "+(st.won?st.g.length:"X")+"/6"+(st.hint?"*":"")+"\n\n"+st.g.map(g=>score(g,ANSWER).map(s=>em[s]).join("")).join("\n");
 try{if(navigator.share){await navigator.share({text:txt+"\n\n"+U});return}}catch(e){}
 try{await navigator.clipboard.writeText(txt+"\n\n"+U);msg("Copied to clipboard")}catch(e){prompt("Copy:",txt+"\n\n"+U)}};
 function tick(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);document.getElementById("cd").textContent="Next puzzle in "+h+"h "+mi+"m"}
-tick();setInterval(tick,3e4);paint();submit();
+tick();setInterval(tick,3e4);startDay(TODAY);submit();
 </script><script>
 (function(){
 var D=null,P=null,wi=document.getElementById("wi"),wp=document.getElementById("wp");
@@ -101,7 +116,7 @@ h+='<h3>'+(d.v>d.ex.length?"First "+d.ex.length+" of "+d.v+" verses":(d.v==1?"Th
 h+='<div class="lk"><a class="pri" href="https://www.blueletterbible.org/search/search.cfm?Criteria='+q+'&t=KJV" target="_blank" rel="noopener">All verses on Blue Letter Bible \u2197</a><a href="https://www.biblegateway.com/quicksearch/?quicksearch='+q+'&qs_version=KJV" target="_blank" rel="noopener">Bible Gateway \u2197</a></div>';
 if(d)h+='<p class="fn">Counts are for this exact spelling. The search sites may also list related forms.</p>';
 return h}
-window.openPanel=function(h){wi.classList.add("open");show(h)};
+window.openPanel=function(h){wi.classList.add("open");show(h)};window.closePanel=close;
 function close(){wi.classList.remove("open")}
 function show(h){wp.innerHTML=h;wp.querySelector(".x").onclick=close}
 document.getElementById("info").onclick=function(){
@@ -129,12 +144,27 @@ openPanel(hintHTML(ANSWER,H,i));document.getElementById("wp").scrollTop=0;
 var b=document.querySelectorAll("#wp .hnav button");
 for(var j=0;j<b.length;j++)b[j].onclick=function(){showHint(H,(i+parseInt(this.getAttribute("data-d"))+L.length)%L.length)}}
 document.getElementById("hint").onclick=function(){
+if(!st.hint){st.hint=true;save()}
 openPanel(X+'<p>Loading\u2026</p>');
 lh().then(function(H){var L=H.W[ANSWER],last=-1;
 try{last=parseInt(localStorage.getItem("kjvhint"+num));if(isNaN(last))last=-1}catch(e){}
 showHint(H,(last+1)%L.length)},function(){openPanel(hintHTML(ANSWER,null,0))})};
 var _p=paint;paint=function(){_p();document.getElementById("hintbar").style.display=(st.g.length>=3&&!st.done&&anim<0)?"block":"none"};
 paint();
+})();
+</script>
+<script>
+(function(){
+function status(n){var w=rd("kjvw"+n),p=rd("kjvp"+n),f=(w&&w.done)?w:(p&&p.done?p:null);
+if(f)return f.won?'<span class="ok">\u2713 '+f.g.length+'/6</span>':'<span class="no">\u2717 X/6</span>';
+return((w&&w.g&&w.g.length)||(p&&p.g&&p.g.length))?'<span class="ip">In progress</span>':'<span class="np">Play</span>'}
+function html(){var h='<button class="x" aria-label="Close">\u2715</button><h2>PAST PUZZLES</h2><p class="hn">Playing a past puzzle doesn\u2019t affect your stats or streaks.</p><div>';
+for(var n=TODAY-1;n>=0;n--)h+='<button class="prow" data-n="'+n+'"><span>#'+(n+1)+' \u00b7 '+dayLabel(n)+'</span>'+status(n)+'</button>';
+if(TODAY==0)h+='<p>There are no past puzzles yet. The first puzzle is today.</p>';
+return h+'</div>'}
+document.getElementById("pastbtn").onclick=function(){if(anim>=0)return;openPanel(html());
+var b=document.querySelectorAll("#wp .prow");for(var i=0;i<b.length;i++)b[i].onclick=function(){if(anim>=0)return;startDay(parseInt(this.getAttribute("data-n")))}};
+document.getElementById("todaybtn").onclick=function(){if(anim>=0)return;startDay(TODAY)};
 })();
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
